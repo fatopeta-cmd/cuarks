@@ -4,6 +4,7 @@
   "homepage": "https://github.com",
   "license": "MIT",
   "url": "https://github.com/archive/refs/heads/main.zip",
+  "hash": "skip",
   "extract_dir": "cuarks-main",
   "depends": "python",
   "bin": "cuarkz.bat"
