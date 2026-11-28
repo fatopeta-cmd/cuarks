@@ -3,7 +3,7 @@
   "description": "Computadora simulada desde quarks hasta webOS y Lenguaje A (.a)",
   "homepage": "https://github.com/fatopeta-cmd/cuarks",
   "license": "MIT",
-  "url": "https://github.com/archive/refs/heads/main.zip",
+  "url": "https://github.com/fatopeta-cmd/cuarks/archive/refs/heads/main.zip",
   "hash": "skip",
   "extract_dir": "cuarks-main",
   "depends": "python",
