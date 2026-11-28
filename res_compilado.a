@@ -1,0 +1,18 @@
+// Generado automáticamente desde Python por .py_a_.a.py
+var x = 10
+var y = 1
+var resultado = 0
+var _tmp_3 = 0
+
+cargar x
+guardar _tmp_3
+cargar _tmp_3
+sumar y
+guardar resultado
+cargar resultado
+mostrar
+bucle:
+  cargar resultado
+  sumar y
+  mostrar
+fin

@@ -6,6 +6,9 @@ from compuertas import CompuertaOR as OR
 from compuertas import MUX2a1
 
 
+def ram():
+	return 28
+
 @dataclass
 class EstadoFlipFlop:
   q: int
@@ -79,8 +82,8 @@ class Registro8Bits:
 class RAM_512KB:
   """Memoria RAM de 524.288 Bytes (bus de 19 bits) para soportar VRAM de 700x600."""
 
-  CAPACIDAD_BYTES = 524288  # 2^19 bytes = 512 KB
-  BITS_DIRECCION = 19
+  CAPACIDAD_BYTES = 1<<28  # 2^19 bytes = 512 KB
+  BITS_DIRECCION = 28
 
   def __init__(self):
     self.celdas: dict[int, Registro8Bits] = {}

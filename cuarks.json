@@ -4,7 +4,7 @@
   "homepage": "https://github.com/fatopeta-cmd/cuarks",
   "license": "MIT",
   "url": "https://github.com/fatopeta-cmd/cuarks/archive/refs/heads/main.zip",
-  "hash": "skip",
+  "hash": "e00e6557384f38a048d69741a7eb1dfe4b58fa49f94e7130e5d0ac4130a41361",
   "extract_dir": "cuarks-main",
   "depends": "python",
   "bin": "cuarkz.bat"

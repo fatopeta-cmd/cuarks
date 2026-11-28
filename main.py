@@ -1,10 +1,12 @@
 import importlib.util
 import os
+import subprocess
+import sys
 from cpu import CPU
 from lenguaje_a import EnsambladorA
 from memoria import RAM_512KB
-from webOS import WebOS
-
+import webOS
+print("Abriendo: ",webOS.__file__)
 
 def _cargar_compilador_python():
   """Carga dinámicamente el compilador Python -> Lenguaje A."""
@@ -29,7 +31,7 @@ def mostrar_banner():
 def mostrar_ayuda():
   print("""
 Comandos disponibles en Cuarks:
-  webos                -> Arranca webOS (Interfaz gráfica 700x600 + IDE + Disco)
+  webos                -> Arranca webOS 2.0 (Escritorio Windows + IDE + VRAM)
   run <archivo.a>      -> Ejecuta un programa en Lenguaje A (.a) en la CPU
   py <archivo.py>      -> Compila un script Python (.py) a .a y lo ejecuta
   ls                   -> Lista los archivos .a y .py en el disco
@@ -48,7 +50,7 @@ def mostrar_info():
   * Memoria RAM     : 512 KB (524.288 Bytes / 4.194.304 Flip-Flops D)
   * Procesador      : CPU de 19 bits de direccionamiento (Fetch-Decode-Execute)
   * Monitor         : Matriz Cuántica RGB 700x600 (Emisión de Fotones)
-  * Software        : Lenguaje A (.a), Compilador Python AST y webOS 1.0
+  * Software        : Lenguaje A (.a), Compilador Python AST y webOS 2.0
 """)
 
 
@@ -66,8 +68,8 @@ def main():
       continue
 
     partes = entrada.split()
-    cmd_raw, *args = partes
-    cmd = cmd_raw.lower()
+    cmd = partes[0].lower()
+    args = partes[1:]
 
     if cmd == "help":
       mostrar_ayuda()
@@ -80,16 +82,16 @@ def main():
       print("Archivos disponibles:", ", ".join(sorted(archivos)))
 
     elif cmd in ("webos", "boot", "iniciar"):
-      print("[BOOT] Cargando kernel de webOS y encendiendo monitor cuántico...")
-      sistema = WebOS()
-      sistema.iniciar()
+      print("[BOOT] Cargando kernel de webOS 2.0 y entorno gráfico...")
+      ruta_webos = os.path.join(os.path.dirname(__file__) or ".", "webOS.py")
+      subprocess.run([sys.executable, ruta_webos])
       print("[BOOT] Sesión de webOS finalizada. De vuelta en Cuarks.")
 
     elif cmd == "run":
       if not args:
         print("Uso: run <archivo.a>")
         continue
-      (archivo_a,) = args
+      archivo_a = args[0]
       if not os.path.exists(archivo_a):
         print(f"[ERROR] No se encontró '{archivo_a}'.")
         continue
@@ -103,7 +105,7 @@ def main():
       if not args:
         print("Uso: py <archivo.py>")
         continue
-      (archivo_py,) = args
+      archivo_py = args[0]
       if not os.path.exists(archivo_py):
         print(f"[ERROR] No se encontró '{archivo_py}'.")
         continue
@@ -113,7 +115,7 @@ def main():
         continue
       with open(archivo_py, "r", encoding="utf-8") as f:
         codigo_py = f.read()
-      salida_a = archivo_py.rsplit(".", 1) + "_compilado.a"
+      salida_a = archivo_py.rsplit(".", 1)[0] + "_compilado.a"
       comp = ClaseCompilador()
       comp.compilar_python_a_archivo(codigo_py, salida_a)
       print(f"[COMPILADOR] Traducido a '{salida_a}'. Ejecutando en CPU...")
