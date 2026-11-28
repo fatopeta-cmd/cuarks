@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "description": "Computadora simulada desde quarks hasta webOS y Lenguaje A (.a)",
+  "homepage": "https://github.com",
+  "license": "MIT",
+  "url": "https://github.com/archive/refs/heads/main.zip",
+  "extract_dir": "cuarks-main",
+  "depends": "python",
+  "bin": "cuarkz.bat"
+}
